@@ -41,7 +41,7 @@ def serial(v):
 
 def outcome(ls, ds):
     d = ds.lower()
-    if "won" in d: return "Won"
+    if "won" in d or "won" in ls.lower(): return "Won"  # tracker marks wins in either Lead Stage or Deal Stage
     if ls == "Qualified": return "Qualified - Lost" if "lost" in d else "Qualified - Active"
     if ls in OPEN: return "Follow-up"
     if ls == "Unable to contact": return "Unable to contact"
