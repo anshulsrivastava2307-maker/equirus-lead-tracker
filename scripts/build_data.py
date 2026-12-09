@@ -131,7 +131,7 @@ def main():
     changes = [c for c in changes if c["at"] >= cutoff]
     leads = [derive(new_raw[k], asof.date()) for k in sorted(new_raw, key=int)]
     data = {"updated": asof.isoformat(timespec="minutes"), "source_modified": a.source_modified or old.get("source_modified"),
-            "source": "Digital Inbound Lead Tracker Main.xlsx, tab 'Digital Lead 2025' (leads from 1 Sep 2026)",
+            "source": "Digital Inbound Lead Tracker Main.xlsx, tab 'Digital Lead 2025' (leads from 1 Apr 2026)",
             "leads": leads, "changes": changes}
     json.dump(data, open(a.data, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"{len(leads)} leads, {sum(1 for c in changes if c['at'] == when)} changes logged at {when}")

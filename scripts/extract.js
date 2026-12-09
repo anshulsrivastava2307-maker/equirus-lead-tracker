@@ -25,7 +25,7 @@ const rows = [];
 for (const rw of sx.getElementsByTagName("row")) { const rn = +rw.getAttribute("r"); const a = []; for (const c of rw.getElementsByTagName("c")) { const t = c.getAttribute("t"); const v = c.getElementsByTagName("v")[0]; let val = v ? v.textContent : ""; if (t === "s") val = ss[+val]; else if (t === "inlineStr") val = [...c.getElementsByTagName("t")].map(x => x.textContent).join(""); a[ci(c.getAttribute("r"))] = val; } if (a.some(x => x !== undefined && x !== "")) rows.push([rn, ...Array.from(a, x => x ?? "")]); }
 const header = rows[0].slice(1).join("|");
 const EXPECTED = "Date|Appointment Data|Month|Lead Age Since Received|Lead Age Since Appointment|Lead ID|Name|Email|Phone Number|Source|PAN Number|NR Status|Country|VRM Name|Lead Stage|Deal Stage|Expected AUM|Total AUM|AUM IN Cr|Suggested Products|Last Activity|Last Activity Date|Days Since Last Activity|RM Meeting Date|Days since RM Appointment|RM Name|RM Meeting Status|Detailed Remarks|Lost Reason|New Feedback Remark by VRM";
-const inRange = v => /^\d+(\.\d+)?$/.test(v) && +v >= 46266; // on/after 1 Sep 2026
+const inRange = v => /^\d+(\.\d+)?$/.test(v) && +v >= 46113; // on/after 1 Apr 2026
 const cand = rows.slice(1).filter(r => inRange(r[1]) || inRange(r[3]));
 const clean = x => ((x ?? "") + "").replace(/[\t\n\r|]+/g, " ").trim();
 const P = [0, 1, 2, 3, 7, 10, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 26, 28];
