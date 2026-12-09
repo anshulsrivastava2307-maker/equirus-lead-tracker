@@ -1,6 +1,6 @@
 # Equirus Lead Tracker
 
-Password-protected dashboard of digital inbound leads (from 1 Sep 2026), read from
+Password-protected dashboard of digital inbound leads (from 1 Apr 2026), read from
 `Digital Inbound Lead Tracker Main.xlsx` (tab "Digital Lead 2025") on SharePoint.
 
 - `index.html`: the dashboard (filters, KPIs, pipeline, charts, lead table, change log)

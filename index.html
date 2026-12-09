@@ -124,7 +124,7 @@ footer{color:var(--muted);font-size:12px;margin-top:24px}
 <header>
   <div>
     <h1>Equirus Lead Tracker</h1>
-    <div class="sub">Digital inbound leads from 1 Sep 2026, by source, owner and stage. Qualified leads are highlighted green, leads in follow-up amber.</div>
+    <div class="sub">Digital inbound leads from 1 Apr 2026, by source, owner and stage. Qualified leads are highlighted green, leads in follow-up amber.</div>
   </div>
   <div class="stamp">
     <div>Tracker last saved <b id="srcMod">-</b></div>
@@ -238,7 +238,7 @@ const badge = o => `<span class="badge ${o==="Won"||o==="Qualified - Active"?"b-
 
 let DATA, L = [], charts = {}, sort = {k:"row", dir:-1}, range = "all", chgDays = 2;
 
-function effDate(x){ return (x.date && x.date >= "2026-09-01") ? x.date : (x.month ? x.month + "-01" : x.date); }
+function effDate(x){ return (x.date && x.date >= "2026-04-01") ? x.date : (x.month ? x.month + "-01" : x.date); }
 
 function opts(id, vals, lab){ const s=$(id); vals.forEach(v=>{ const o=document.createElement("option"); o.value=v; o.textContent=lab?lab(v):v; s.appendChild(o); }); }
 const uniq = (k, by) => [...new Set(L.map(x=>x[k]).filter(Boolean))].sort(by || ((a,b)=>L.filter(x=>x[k]===b).length - L.filter(x=>x[k]===a).length));
