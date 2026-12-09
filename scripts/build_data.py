@@ -27,7 +27,7 @@ CHAN = {"Instagram": "Meta", "Facebook": "Meta"}
 LS = {"closed": "Closed", "follow up": "Follow Up", "fwd to amc": "FWD to AMC", "call back": "Call Back",
       "unable to contact": "Unable to contact", "wrong number": "Wrong Number", "ibk": "IBK", "open": "Open",
       "contacted": "Contacted", "connected": "Connected", "qualified": "Qualified", "disqualified": "Disqualified",
-      "": "Not updated"}
+      "unable to connect": "Unable to connect", "junk": "Junk", "-": "Not updated", "": "Not updated"}
 OPEN = {"Open", "Contacted", "Connected", "Call Back", "Follow Up", "Forwarded to Manish"}
 
 
@@ -44,10 +44,10 @@ def outcome(ls, ds):
     if "won" in d or "won" in ls.lower(): return "Won"  # tracker marks wins in either Lead Stage or Deal Stage
     if ls == "Qualified": return "Qualified - Lost" if "lost" in d else "Qualified - Active"
     if ls in OPEN: return "Follow-up"
-    if ls == "Unable to contact": return "Unable to contact"
+    if ls in ("Unable to contact", "Unable to connect"): return "Unable to contact"
     if ls == "Closed": return "Closed - no response"
     if ls in ("FWD to AMC", "IBK"): return "Forwarded"
-    if ls in ("Disqualified", "Wrong Number"): return "Disqualified"
+    if ls in ("Disqualified", "Wrong Number", "Junk"): return "Disqualified"
     if ls == "Not updated": return "Not actioned"
     return "Follow-up"
 
